@@ -89,7 +89,7 @@ function targetsFor(ext) {
   }
   return list.map((t) => {
     const missing = t.tools.filter((n) => !T[n]());
-    return { to: t.to, label: t.label, ok: !missing.length, why: missing.length ? 'Needs ' + missing.map((n) => TOOL_NAMES[n]).join(' and ') + ' ' + env.where + '.' : '' };
+    return { to: t.to, label: t.label, ok: !missing.length, need: missing, why: missing.length ? 'Needs ' + missing.map((n) => TOOL_NAMES[n]).join(' and ') + ' ' + env.where + '.' : '' };
   });
 }
 

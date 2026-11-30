@@ -4,7 +4,7 @@
  *   already installed, else one fetched with "Get it" (BtbN's builds) into the shared aGolden tools folder.
  *   LibreOffice, pandoc, Calibre, Ghostscript, ImageMagick, 7-Zip: used when they're installed. Settings → Tools shows
  *   which are found, and on Windows offers "Get it": only when pressed, after saying what is downloaded from where and
- *   how big it is, the official file is downloaded (into Downloads/<the app's name> tools), checked (SHA-256 from the release, or the publisher's signature),
+ *   how big it is, the official file is downloaded (into Downloads/<the app's name> tools), checked (the SHA-256 its release or its publisher's download server gives),
  *   then its installer is opened (or, for pandoc, it's unpacked into the shared aGolden tools folder).
  */
 "use strict";
@@ -72,7 +72,7 @@ const SOURCES = {
   ghostscript: () => ghAsset("ArtifexSoftware/ghostpdl-downloads", /^gs\d+w64\.exe$/).then((s) => Object.assign(s, { kind: "installer" })),
   imagemagick: () => ghAsset("ImageMagick/ImageMagick", /^ImageMagick-[\d.-]+-Q16-HDRI-x64-dll\.exe$/).then((s) => Object.assign(s, { kind: "installer" })),
   calibre: () => ghAsset("kovidgoyal/calibre", /^calibre-64bit-[\d.]+\.msi$/).then((s) => Object.assign(s, { kind: "installer" })),
-  // LibreOffice isn't on GitHub: The Document Foundation's own download server; its installer is checked by its signature
+  // LibreOffice isn't on GitHub: The Document Foundation's own download server; its installer is checked by the SHA-256 that server gives
   libreoffice: async () => {
     const base = "https://download.documentfoundation.org/libreoffice/stable/";
     const r = await fetch(base, { headers: { "User-Agent": "aGoldenConverter" }, signal: AbortSignal.timeout(20000) });
@@ -83,7 +83,11 @@ const SOURCES = {
     const file = "LibreOffice_" + v + "_Win_x86-64.msi", url = base + v + "/win/x86_64/" + file;
     const h = await fetch(url, { method: "HEAD", headers: { "User-Agent": "aGoldenConverter" }, redirect: "follow", signal: AbortSignal.timeout(20000) });
     if (!h.ok) throw new Error("The LibreOffice installer isn't where it should be (" + h.status + ").");
-    return { url, file, size: +h.headers.get("content-length") || 0, version: v, host: "download.documentfoundation.org", sha256: "", signer: "The Document Foundation", kind: "installer" };
+    // its SHA-256, from The Document Foundation's own download server (it answers "<hash>  <file>" for any file + ".sha256")
+    let sha = "";
+    try { const c = await fetch(url + ".sha256", { headers: { "User-Agent": "aGoldenConverter" }, redirect: "follow", signal: AbortSignal.timeout(20000) }); if (c.ok) sha = ((/\b([0-9a-f]{64})\b/i.exec(await c.text()) || [])[1] || "").toLowerCase(); } catch {}
+    if (!sha) throw new Error("LibreOffice's download server didn't give the installer's SHA-256, so it isn't downloaded. Get it from libreoffice.org instead.");
+    return { url, file, size: +h.headers.get("content-length") || 0, version: v, host: "download.documentfoundation.org", sha256: sha, kind: "installer" };
   },
 };
 function toolList() {
@@ -91,13 +95,9 @@ function toolList() {
     return { key: t.key, name: t.name, for: t.for, site: t.site, path: p, bundled, how: bundled ? "bundled" : tf.how(t.key), chosen: tf.chosen(t.key), looked: p ? [] : tf.looked(t.key),
       get: WIN && t.get ? t.get : "", apt: !WIN && t.apt ? "sudo apt install " + t.apt : "" }; });
 }
-function signatureOf(file) {          // Windows: who signed this installer, and whether the signature holds
-  return new Promise((res) => execFile("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command",
-    "$s = Get-AuthenticodeSignature -LiteralPath $args[0]; Write-Output ($s.Status.ToString() + '|' + $s.SignerCertificate.Subject)", file],
-    { windowsHide: true, timeout: 60000 }, (err, out) => { const [st, subj] = String(out || "").trim().split("|"); res({ ok: !err && st === "Valid", subject: subj || "" }); }));
-}
 // tool downloads go to Downloads/<this app's own name> tools (a test copy: "aGoldenConverter Test tools")
-const toolDownloads = () => path.join(app.getPath("downloads"), app.getName() + " tools");
+const toolDownloads = () => path.join(tf.dir(), ".downloads");      // inside the shared tools folder (never a folder in Downloads); emptied after each one
+setImmediate(() => { try { fs.rmdirSync(path.join(app.getPath("downloads"), app.getName() + " tools")); } catch {} });      // the old download folder in Downloads, if it was left empty
 const getting = new Map();
 async function getTool(e, key) {
   const t = TOOLS.find((x) => x.get === key); if (!t || !WIN) return { ok: false, error: "Not available here." };
@@ -114,9 +114,9 @@ async function getTool(e, key) {
     for (;;) { const { done, value } = await rd.read(); if (done) break; const b = Buffer.from(value); out.write(b); hash.update(b); got += b.length; const p = total ? Math.floor((got * 100) / total) : 0; if (p !== last) { last = p; say(p, "Downloading…"); } }
     await new Promise((ok, no) => out.end((err) => (err ? no(err) : ok())));
     const sum = hash.digest("hex");
-    // checked before anything is opened: the release's SHA-256, or (LibreOffice) a valid signature by its publisher
+    // checked before anything is opened: the SHA-256 its release (or LibreOffice's own download server) gives
     if (info.sha256) { if (sum !== info.sha256) throw new Error("The download doesn't match the SHA-256 its release gives. It was deleted."); }
-    else { say(100, "Checking its signature…"); const s = await signatureOf(part); if (!s.ok || !s.subject.includes(info.signer)) throw new Error("The download isn't signed by " + info.signer + ". It was deleted."); }
+    else { throw new Error("No SHA-256 to check this download against. It was deleted."); }
     fs.renameSync(part, file);
     if (info.kind === "zip") {          // pandoc, ffmpeg: unpacked into the shared aGolden tools folder (nothing installed in Windows)
       say(100, "Unpacking…"); const into = path.join(toolsDir(), info.into), tmp = into + ".new";
@@ -168,7 +168,7 @@ exports.setup = function (saveDir) {
     return { groups: Object.entries(c.GROUPS).map(([k, g]) => ({ key: k, label: g.label, ins: g.ins })), map, tools: toolList() }; });
   ipcMain.handle("eng-convert", (e, job) => convert(e, job || {}, saveDir()));
   ipcMain.handle("eng-cancel", (_e, id) => { const j = jobs.get(String(id)); if (j) { j.stopped = true; for (const p of j.procs) U.killTree(p); } return true; });
-  ipcMain.handle("eng-tool-info", async (_e, key) => { try { return Object.assign({ ok: true, folder: path.basename(toolDownloads()) }, await SOURCES[String(key)]()); } catch (err) { return { ok: false, error: String(err.message || err) }; } });
+  ipcMain.handle("eng-tool-info", async (_e, key) => { try { return Object.assign({ ok: true, folder: "the aGolden tools folder (" + tf.dir() + ")" }, await SOURCES[String(key)]()); } catch (err) { return { ok: false, error: String(err.message || err) }; } });
   ipcMain.handle("eng-tool-get", (e, key) => getTool(e, String(key)));
   ipcMain.handle("eng-tool-site", (_e, key) => { const t = TOOLS.find((x) => x.key === key); if (t) shell.openExternal(t.site); });
 };
