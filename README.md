@@ -20,6 +20,12 @@ Documents/aGoldenConverter (or the folder you choose in Settings). Nothing is up
 The app only offers conversions that make sense for each file. One whose tool isn't on your computer shows
 "(not installed)".
 
+## Thanks to
+
+- **B.K** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): testing and ideas.
+- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): testing and ideas.
+- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): testing and ideas.
+
 ## Preview
 
 <table>
