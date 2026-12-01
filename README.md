@@ -3,7 +3,7 @@
 Turns a file of one type into another, on your own computer. For Windows and Linux.
 
 Pick (or drop) one or many files, choose what each should become, and press **Convert**. The results go into
-Documents/aGoldenConverter (or the folder you choose in Settings). Nothing is uploaded anywhere.
+the app's Files folder, C:\Users\<you>\aGolden\aGoldenConverter\Files (or the folder you choose in Settings). Nothing is uploaded anywhere.
 
 | Kind | From | To | Needs |
 |---|---|---|---|
@@ -48,7 +48,7 @@ The first time you open it (and once after an update), a short **Start setup** g
   from their own GitHub releases, LibreOffice from The Document Foundation's download server
   (download.documentfoundation.org). The file is checked first: against the SHA-256 GitHub gives for it, or
   (LibreOffice) its signature by The Document Foundation. Then its own installer opens (ffmpeg and pandoc are unpacked
-  into the shared aGolden tools folder instead, see below). The downloads go into the .downloads folder inside the shared aGolden tools folder (emptied after each one).
+  into the shared aGolden tools folder instead, see below). The downloads go into a .downloads folder inside the shared aGolden tools folder, emptied after each one.
 - Tools you get with **Get it** are kept in one folder, `%LOCALAPPDATA%\aGolden tools` (Linux: `~/.local/share/aGolden tools`). Other aGolden apps use the same folder, so a tool you got in one of them is found by the others: get it once. It is looked in first, then the file you chose, the usual install folders and PATH.
 - **Linux:** the list shows the command that installs a missing tool (for example `sudo apt install libreoffice`).
 - Every tool also has an **Its website** button.
@@ -76,11 +76,15 @@ converted on your computer and never leave it.
 - **Check for updates:** asks this repository's Releases page for the newest version.
 - **Its website:** opens the tool's website in your browser, only when you click it.
 
+## Where your files go
+
+Your converted files go in your own Windows account's folder, `C:\Users\<you>\aGolden\aGoldenConverter\Files` (Linux: `~/aGolden/aGoldenConverter/Files`), made when the first one is saved. Only your account can open it, so each account on a shared PC has its own. A folder an earlier version used that still holds files keeps being used (nothing moves by itself). **Settings → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
+
 ## What it writes on your computer
 
-The converted files in Documents/aGoldenConverter (or your chosen folder); while converting, a temporary folder of its
+The converted files in C:\Users\<you>\aGolden\aGoldenConverter\Files (Linux: ~/aGolden/aGoldenConverter/Files; or your chosen folder); while converting, a temporary folder of its
 own, deleted when the file is done; LibreOffice's settings for the app, and the tools you chose with Choose a file…, in the app's own settings folder; pandoc, if you
-get it, in the app's folder; tool downloads in the .downloads folder inside the shared aGolden tools folder (emptied after each one).
+get it, in the app's folder; tool downloads in a .downloads folder inside the shared aGolden tools folder (emptied after each one).
 
 ## ffmpeg
 
@@ -131,7 +135,7 @@ them yourself, from their own makers, under their own licences.
 
 **By hand:**
 
-**Windows:** Close it (also from the tray) and delete `aGoldenConverter.exe`, then `%APPDATA%\aGoldenConverter` and, if you want, your files in `Documents\aGoldenConverter`. Tools you got with *Get it* are in `%LOCALAPPDATA%\aGolden tools` (other aGolden apps use them too: delete it only if none needs them). If you turned on *Start with Windows*, turn it off first.
+**Windows:** Close it (also from the tray) and delete `aGoldenConverter.exe`, then `%APPDATA%\aGoldenConverter` and, if you want, your files in `C:\Users\<you>\aGolden\aGoldenConverter\Files`. Tools you got with *Get it* are in `%LOCALAPPDATA%\aGolden tools` (other aGolden apps use them too: delete it only if none needs them). If you turned on *Start with Windows*, turn it off first.
 
 **Linux:** Close it and delete `aGoldenConverter.AppImage`, then `~/.config/aGoldenConverter` and, if you want, `~/.local/share/aGolden tools`.
 
