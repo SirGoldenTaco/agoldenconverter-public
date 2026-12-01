@@ -432,7 +432,7 @@ async function aiSetUp() {
       video_fit_under_mb: { type: "string", enum: ["", "8", "10", "25", "50", "100", "500"] }, video_largest_height: { type: "string", enum: ["", "2160", "1440", "1080", "720", "480", "360"] },
       audio_bitrate: { type: "string", enum: ["best", "320", "256", "192", "160", "128", "96"] }, pdf_smaller: { type: "string", enum: ["printer", "ebook", "screen"] },
       explain: { type: "string", description: "One short sentence on what you set, in plain words" } };
-    const req = { model: "claude-haiku-5-5", max_tokens: 1200, tools: [{ name: "setup", description: "The settings.", input_schema: { type: "object", properties: props, required: ["files", "explain"] } }], tool_choice: { type: "tool", name: "setup" },
+    const req = { model: "claude-haiku-5-5", max_tokens: 1200, tools: [{ name: "setup", description: "The settings.", input_schema: { type: "object", properties: props, required: ["files", "explain"] } }], tool_choice: { type: "auto" }, system: "Answer only by calling the setup tool, with nothing else.",
       messages: [{ role: "user", content: "A file converter. The person says: \"" + want.slice(0, 400) + "\"\nTheir files:\n" + JSON.stringify(list) + "\nCurrent options: " + JSON.stringify(O) + "\nPick each file's target (only from its can_become) and set the options that matter for what they asked; leave the others as they are (don't include them). Discord's limit is 10 MB." }] };
     const j = await claudeOwnKey(req);
     const a = ((j.content || []).find((c) => c.type === "tool_use") || {}).input; if (!a) throw new Error("Claude's answer couldn't be read.");
