@@ -101,6 +101,8 @@ converted on your computer and never leave it.
 
 **Settings → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
 
+**A note from aGoldenHub (Windows).** Only if you use [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) and click this app there while it is already open, and Windows won't let the Hub bring the window up itself (the app sits in the tray, for example): the Hub writes `C:\Users\<you>\aGolden\aGoldenConverter\Settings\raise.txt`, holding a time stamp and nothing else. The app looks for that file about twice a second, deletes it and brings its window to the front. If the app hasn't taken it after about a second, the Hub deletes it itself; the app also deletes a leftover one when it starts. Nothing is read from the note and nothing goes online.
+
 ## What it writes on your computer
 
 The converted files in C:\Users\<you>\aGolden\aGoldenConverter\Files (Linux: ~/aGolden/aGoldenConverter/Files; or your chosen folder); while converting, a temporary folder of its
