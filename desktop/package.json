@@ -35,7 +35,6 @@
       "convert-core.js",
       "convert-util.js",
       "icon.png",
-      "update-config.json",
       "web/**/*"
     ],
     "directories": {

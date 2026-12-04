@@ -24,8 +24,6 @@ const APP = "aGoldenConverter";
 const RELEASES = "https://api.github.com/repos/SirGoldenTaco/agoldenconverter-public/releases/latest";
 const EXE_NAME = process.platform === "linux" ? "aGoldenConverter.AppImage" : "aGoldenConverter.exe";          // the file to download from a release
 
-let token = "";
-try { token = JSON.parse(fs.readFileSync(path.join(__dirname, "update-config.json"), "utf8")).token || ""; } catch {}
 let exeAssetUrl = null;
 let win = null;
 
@@ -94,7 +92,7 @@ ipcMain.handle("open-folder", () => { fs.mkdirSync(saveDir(), { recursive: true 
 /* ---- updates from the GitHub release */
 const parts = (v) => String(v).replace(/^v/, "").split(".").map((x) => parseInt(x, 10) || 0);
 function newer(a, b) { const x = parts(a), y = parts(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; }
-const ghHeaders = (accept) => ({ Accept: accept, ...(token ? { Authorization: "Bearer " + token } : {}), "User-Agent": APP + "-Windows", "X-GitHub-Api-Version": "2022-11-28" });
+const ghHeaders = (accept) => ({ Accept: accept, "User-Agent": APP + "-Windows", "X-GitHub-Api-Version": "2022-11-28" });
 ipcMain.handle("update-check", async () => {
   const current = app.getVersion();
   
@@ -103,7 +101,7 @@ ipcMain.handle("update-check", async () => {
     // why GitHub said no, in words the person can act on: its hourly limit for this network (copies without a key share
     // 60 checks an hour per network), no release right now (one being published), or a refused key
     if (!res.ok) return { ok: false, error: (res.status === 403 || res.status === 429) && res.headers.get("x-ratelimit-remaining") === "0" ? "rate-limit" : "http-" + res.status,
-      reset: Number(res.headers.get("x-ratelimit-reset")) || 0, keyed: !!token, current };
+      reset: Number(res.headers.get("x-ratelimit-reset")) || 0, current };
     const rel = await res.json();
     const latest = String(rel.tag_name || "").replace(/^v/, "");
     const asset = (rel.assets || []).find((a) => a.name === EXE_NAME);
