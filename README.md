@@ -77,6 +77,7 @@ converted on your computer and never leave it.
 - **✨ Say what you want** (optional, off: Settings → Claude, with your own Claude API key): your words, and each file's
   name, size, kind and what it can become, go to Anthropic's API with your key. Never the files themselves. You pay
   Anthropic for it.
+- **AI stays out of sight until you want it.** Settings → **Show AI features** starts off: until you turn it on, nothing about AI shows anywhere in the app, every AI setting is off, and nothing is ever sent to an AI.
 - **Check for updates:** asks this repository's Releases page for the newest version.
 - **Its website:** opens the tool's website in your browser, only when you click it.
 - **The aGoldenHub card and bar** (Settings → aGoldenHub): the card shows one of the other public aGolden apps, with a link to
@@ -101,9 +102,9 @@ converted on your computer and never leave it.
 
 **Settings → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
 
-**A note from aGoldenHub (Windows).** Only if you use [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) and click this app there while it is already open, and Windows won't let the Hub bring the window up itself (the app sits in the tray, for example): the Hub writes `C:\Users\<you>\aGolden\aGoldenConverter\Settings\raise.txt`, holding a time stamp and nothing else. The app looks for that file about twice a second, deletes it and brings its window to the front. If the app hasn't taken it after about a second, the Hub deletes it itself; the app also deletes a leftover one when it starts. Nothing is read from the note and nothing goes online.
-
 ## What it writes on your computer
+
+While the app runs, it looks about twice a second for two small note files in its own `Settings` folder: `quit.txt`, left by [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) before it updates, uninstalls or closes the app, or by a second copy of this app when you choose its **Force close** (the open copy then quits the normal way), and `raise.txt`, left by aGoldenHub when you click the app there while it is already open (it comes to the front). The app deletes the note and reads nothing from it; it also deletes a leftover one when it starts. Nothing goes online.
 
 The converted files in C:\Users\<you>\aGolden\aGoldenConverter\Files (Linux: ~/aGolden/aGoldenConverter/Files; or your chosen folder); while converting, a temporary folder of its
 own, deleted when the file is done; LibreOffice's settings for the app, and the tools you chose with Choose a file…, in its `Settings` folder; pandoc, if you
@@ -118,10 +119,10 @@ licence (the GNU GPL).
   where, it downloads the newest stable ffmpeg build from [BtbN's FFmpeg builds](https://github.com/BtbN/FFmpeg-Builds)
   (GitHub; that page shows how each build is made and from which sources), checks it against the SHA-256 GitHub
   gives for that file, and unpacks `ffmpeg.exe` and `ffprobe.exe` (with the build's licence) into the app's own
-  folder. Nothing is installed in Windows.
-  Unpacking uses Windows' own `tar.exe` (in `System32`); if that fails, Windows PowerShell's `Expand-Archive` is tried. Both are part of
-  Windows, run hidden, and nothing more is sent over the internet. If neither works, the message says what each one answered and
-  where the downloaded file is kept, so you can unpack it yourself and use **Choose a file…** (that message is in English only for now).
+  folder. Nothing is installed in Windows. Unpacking uses Windows' own `tar.exe` (in `System32`); if that fails, Windows
+  PowerShell's `Expand-Archive` is tried. Both are part of Windows, run hidden, and nothing more is sent over the
+  internet. If neither works, the message says what each one answered and where the downloaded file is kept, so you
+  can unpack it yourself and use **Choose a file…** (that message is in English only for now).
 - ffmpeg from **Get it** is kept in one folder, `%LOCALAPPDATA%\aGolden tools` (Linux: `~/.local/share/aGolden tools`). Other aGolden apps use the same folder, so ffmpeg you got in one of them is found by the others: get it once. It is looked in first, then the file you chose, the usual install folders and PATH.
 - **Already have ffmpeg?** The app also finds it in its usual install folders, in the folders of winget, Chocolatey and
   Scoop, and on your PATH. Or press **Choose a file…** (Settings → Tools) to point at your copy (remembered on this
