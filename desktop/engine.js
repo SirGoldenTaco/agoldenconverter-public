@@ -184,6 +184,10 @@ async function convert(e, job, saveDir) {
   finally { jobs.delete(id); fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
+/* for local.js (videos and sound on this PC): the same ffmpeg Settings → Tools finds, and the same download (12-17:
+   there used to be a second downloader there, into the app's own folder) */
+exports.ffmpegPaths = () => { const f = T.ffmpeg(), p = T.ffprobe(); return f && p ? { ffmpeg: f, ffprobe: p } : null; };
+exports.getFfmpeg = (say) => getTool({ sender: { send: (_ch, _k, pct, msg) => say(pct || 0, msg || "Getting the video tools…") } }, "ffmpeg");
 exports.setup = function (saveDir) {
   ipcMain.handle("eng-formats", () => { const c = C(), map = {}; for (const g of Object.values(c.GROUPS)) for (const x of g.ins) map[x] = c.targetsFor(x);
     return { groups: Object.entries(c.GROUPS).map(([k, g]) => ({ key: k, label: g.label, ins: g.ins })), map, tools: toolList() }; });

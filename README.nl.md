@@ -1,164 +1,185 @@
-<!-- source-sha256: 3ca944a221a47b1def690e9fc2aefd6f76af83c44c8ae5cd0d753c5520e40173 -->
+<!-- source-sha256: 917d02709084124545f97f16140956c352e169a9227e63de651803649410a14c -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
 
 # aGoldenConverter
 
-Zet een bestand van het ene type om in een ander, op je eigen computer. Voor Windows en Linux.
+Zet een bestand van het ene type om naar een ander, op je eigen computer. Voor Windows en Linux.
 
-Selecteer (of sleep) één of meerdere bestanden, kies waarin elk moet worden omgezet en druk op **Converteren**. De resultaten komen in de
-app's Files map: C:\Users\<you>\aGolden\aGoldenConverter\Files (of de map die je kiest in Instellingen). Niets wordt ergens geüpload.
+Kies (of sleep) één of meerdere bestanden, bepaal wat elk moet worden en druk op **Convert**. De resultaten komen in
+de Files-map van de app, C:\Users\<you>\aGolden\aGoldenConverter\Files (of de map die je kiest in Settings). Er wordt niets ergens geüpload.
 
-| Kind | Van | Naar | Vereist |
+Het Convert-scherm is één lijst naast de opties. Elk bestand is een regel: de naam, de grootte, wat het wordt, hoe het
+zal gebeuren (bijvoorbeeld "kwaliteit 85, tot 1920 px") en de status, met de knoppen (Convert, Cancel, Open, Show in
+folder, Again) op die regel; de vrije ruimte onder de lijst is de dropzone. **Presets for all** stelt de opties in met één
+druk (Best match, Discord onder 10 MB, E-mail onder 25 MB, Small for the web, Keep the quality); de opties blijven
+open aan de rechterkant onder **Fine-tune**, en er begint niets totdat je op Convert drukt.
+
+| Type | Van | Naar | Vereist |
 |---|---|---|---|
 | Video | MP4, MKV, WebM, MOV, AVI, WMV, FLV, TS, 3GP… | MP4, MKV, WebM, MOV, AVI, GIF, of alleen het geluid | ffmpeg |
 | Audio | MP3, FLAC, WAV, AAC, M4A, OGG, Opus, WMA, AIFF… | MP3, M4A, AAC, FLAC, WAV, OGG, Opus, AIFF | ffmpeg |
-| Afbeeldingen | JPG, PNG, WebP, AVIF, HEIC, GIF, BMP, TIFF, ICO, SVG, PSD… | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, ICO, PDF | ImageMagick (ffmpeg doet de meest voorkomende zonder) |
+| Afbeeldingen | JPG, PNG, WebP, AVIF, HEIC, GIF, BMP, TIFF, ICO, SVG, PSD… | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, ICO, PDF | ImageMagick (ffmpeg doet de gangbare zonder het) |
 | Documenten | DOCX, DOC, ODT, RTF, TXT, Markdown, HTML… | PDF, DOCX, DOC, ODT, RTF, TXT, HTML, Markdown, EPUB, AZW3, MOBI | LibreOffice, pandoc (Kindle: ook Calibre) |
 | PDF | PDF | kleinere PDF, DOCX, ODT, RTF, TXT, pagina-afbeeldingen, EPUB, AZW3, MOBI | Ghostscript, Calibre, LibreOffice |
-| Rekenbladen | XLSX, XLS, ODS, CSV, TSV, JSON | XLSX, XLS, ODS, CSV, TSV, JSON, PDF, HTML | LibreOffice (CSV, TSV en JSON onderling: niets) |
-| Presentaties | PPTX, PPT, ODP… | PDF, PPTX, PPT, ODP, dia-afbeeldingen | LibreOffice (dia-afbeeldingen: ook Ghostscript) |
+| Spreadsheets | XLSX, XLS, ODS, CSV, TSV, JSON | XLSX, XLS, ODS, CSV, TSV, JSON, PDF, HTML | LibreOffice (CSV, TSV en JSON onderling: niets) |
+| Presentaties | PPTX, PPT, ODP… | PDF, PPTX, PPT, ODP, slide-afbeeldingen | LibreOffice (slide-afbeeldingen: ook Ghostscript) |
 | E-books | EPUB, MOBI, AZW3, FB2, LIT, PDB, CBZ… | EPUB, AZW3, MOBI, PDF, DOCX, TXT, FB2, RTF | Calibre |
-| Archiefbestanden | ZIP, 7Z, RAR, TAR, TAR.GZ, GZ, BZ2, XZ, CAB, ISO | ZIP, 7Z, TAR, TAR.GZ | 7-Zip |
+| Archieven | ZIP, 7Z, RAR, TAR, TAR.GZ, GZ, BZ2, XZ, CAB, ISO | ZIP, 7Z, TAR, TAR.GZ | 7-Zip |
 
-De app biedt alleen conversies aan die logisch zijn voor elk bestand. Als een tool niet op je computer staat, wordt er
-"(niet geïnstalleerd)" weergegeven.
+De app biedt alleen conversies aan die zinvol zijn voor elk bestand. Eén waarvan het hulpmiddel niet op je computer staat, toont
+"(not installed)".
 
-## Languages
+- **Internet staat standaard uit.** Instellingen → AI/Internet → **Internet** staat de eerste keer dat je de app opent uit: **Ophalen** (Instellingen → Tools) downloadt niets totdat je het aanzet. Als je het weer uitzet, wordt eerst alles opgesomd dat ermee stopt. Niet gestopt door dit: *Controleer op updates* (de eigen schakelaars onder Updates).
+- **AI start op Uit.** Instellingen → AI/Internet → **Wie antwoordt ✨** start op **Uit**: het ✨-vakje is buiten beeld en er wordt nooit iets naar een AI gestuurd. De opties: **Claude** (je eigen Claude API-sleutel), **OpenRouter** (je eigen OpenRouter-sleutel; gratis of betaalde modellen), **Andere dienst** (een willekeurig OpenAI-compatibel adres en sleutel die je intypt) en **Op deze PC (Ollama)** (een model op deze computer: niets verlaat het). Met Internet uit kan alleen Ollama antwoorden.
+- **Back-up (optioneel, uit):** het opslagsymbool naast Instellingen. Een kopie van de app-instellingen (je sleutels alleen in een met een wachtwoord vergrendelde kopie) gaat naar de locaties die je kiest: **een map** (OneDrive-, Google Drive- of Dropbox-mappen werken ook), **een USB-stick** (gekopieerd wanneer deze is aangesloten) of **WebDAV / Nextcloud** (een adres dat je intypt; alleen wanneer Internet aan is). **Bij elke wijziging**, **Een keer per dag** of **Alleen wanneer ik druk**; de laatste 10 kopieën worden op elke locatie bewaard, en elke kopie wordt ook bewaard in `C:\Users\<you>\aGolden\aGoldenConverter\Backups`. **Vergrendelen met een wachtwoord**: de kopie wordt versleuteld (AES-256-GCM, met een sleutel gemaakt van je wachtwoord via scrypt); het wachtwoord kan niet worden hersteld. **Vergelijken** toont wat een kopie zou wijzigen en **Terughalen** herstelt het (er wordt eerst een kopie gemaakt van hoe het nu is). Elke kopie noemt het apparaat met een verzinselabel (zoals *PC 4F2A*), nooit de naam van je PC.
+- **Instellingen → Logs:** de app bewaart een korte lijst met zijn eigen fouten alleen op deze computer (`Settings\logs\errors.txt`, maximaal 512 KB, één oudere bestand bewaard; Reset leegt dit). Er wordt niets verstuurd. **Mijn logs exporteren** bewaart een kopie waarbij eerst persoonlijke gegevens zijn verwijderd (je gebruikersnaam, de naam van deze computer, je thuismap, e-mail- en internetadressen, sleutels) en toont deze voordat je hem opslaat.
+- **Instellingen in een breed venster:** elke groep is een kaart, in 2 of 3 kolommen, met één zoekbalk bovenaan (vindt ook bijna-overeenkomsten), en Updates en het Gevaarzone-gedeelte onderaan. **Waar de app staat** toont de .exe (AppImage) met **Weergeven** en **Verplaatsen…**.
+- **Touchscreens:** veeg naar links of rechts om van tab te wisselen. Een afbeeldingsvoorschouw opent groter wanneer je erop drukt.
+
+## Talen
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-15 talen: Engels, Frans, Spaans, Duits, Portugees (Brazilië), Italiaans, Nederlands, Pools, Russisch,
-Oekraïens, Turks, Japans, Koreaans, Vereenvoudigd Chinees en Traditioneel Chinees. Alle talen behalve Engels zijn vertaald met een lokaal AI-model en vervolgens gecontroleerd: enkele regels kunnen in het Engels blijven staan of een beetje stijf klinken. Correcties zijn welkom (open een issue).
+15 talen: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
+Українська, Türkçe, 日本語, 한국어, 简体中文 and 繁體中文. Alle talen behalve Engels zijn vertaald met een lokaal AI-model en vervolgens
+gecontroleerd: enkele regels kunnen in het Engels blijven of wat stijf klinken. Correcties zijn welkom (open een issue).
 
-De app opent in de taal van uw apparaat als deze beschikbaar is, anders in het Engels. **Instellingen → Taal** wijzigt dit op elk moment: een menu dat u kunt inklappen, met een zoekvak, waarbij elke taal in zijn eigen naam wordt weergegeven. Alle tekst bevindt zich in de app zelf (`web/lang/`): er wordt niets online vertaald en niets gedownload.
+De app opent in de taal van je apparaat als deze beschikbaar is, anders in het Engels. **Instellingen → Taal** wijzigt dit op elk moment: een menu dat je kunt vouwen, met een zoekvak, waarbij elke taal in de eigen naam wordt geschreven. Alle tekst bevindt zich in de app zelf (`web/lang/`): er wordt niets online vertaald en er wordt niets gedownload.
 
 ## Speciale dank
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): hersenen, testen & ideeën
-- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): hersenen, testen & ideeën
-- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): hersenen, testen & ideeën
-- **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): hersenen, testen & ideeën
+- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): menselijk brein, testen & ideeën
+- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): menselijk brein, testen & ideeën
+- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): menselijk brein, testen & ideeën
+- **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): menselijk brein, testen & ideeën
 
 ## Voorbeeld
 
 <table>
-<tr><td align="center" valign="top"><a href="docs/screenshots/converter-convert-dark.png"><img src="docs/screenshots/converter-convert-dark.png" width="420" alt="Convert"></a><br><b>Convert</b></td><td align="center" valign="top"><a href="docs/screenshots/converter-settings-dark.png"><img src="docs/screenshots/converter-settings-dark.png" width="420" alt="Instellingen (alles uit, verzonnen paden)"></a><br><b>Instellingen (alles uit, verzonnen paden)</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/converter-convert-dark.png"><img src="docs/screenshots/converter-convert-dark.png" width="420" alt="Converteer"></a><br><b>Converteer</b></td><td align="center" valign="top"><a href="docs/screenshots/converter-settings-dark.png"><img src="docs/screenshots/converter-settings-dark.png" width="420" alt="Instellingen (alles uit, verzonnen paden)"></a><br><b>Instellingen (alles uit, verzonnen paden)</b></td></tr>
 </table>
 
-<sub>De screenshots zijn de eigen interface van de app, gemaakt met deze code (het kleine *Web* label naast de naam geeft de preview-modus aan waarin ze zijn gemaakt). De weergegeven paden zijn verzonnen (`C:\Users\You\…`).</sub>
+<sub>De schermafbeeldingen zijn de eigen interface van de app, gemaakt met deze code (het kleine *Web*-label naast de naam is de voorschouwmodus waarin ze zijn gemaakt). De weergegeven paden zijn verzonnen (`C:\Users\You\…`).</sub>
 
 ## Eerste start
 
-De eerste keer dat je het opent (en één keer na een update), doorloopt een korte **Start configuratie** elke instelling, één scherm per keer. Er verandert niets tenzij je het verandert; **Sla de start configuratie over** laat alles zoals het is, en Instellingen → Start configuratie → **Voer de start configuratie opnieuw uit** toont het opnieuw. **Vraag voor het afsluiten** (Instellingen, uit) zorgt ervoor dat de X en Afsluiten eerst om bevestiging vragen.
+De eerste keer dat je het opent (en een keer na een update), loopt een korte **Startopstelling** door alle instellingen, één scherm tegelijk. Er verandert niets tenzij jij het wijzigt; **Startopstelling overslaan** laat alles zoals het is, en Instellingen → Startopstelling → **Startopstelling opnieuw uitvoeren** toont het opnieuw. **Vragen bij afsluiten** (Instellingen, uit) zorgt ervoor dat het X-icoon en Afsluiten eerst vragen.
 
 ## De hulpprogramma's
 
-**Settings → Tools** toont elke gratis tool, of deze op je computer staat en waarvoor hij dient.
+**Instellingen → Tools** toont elk gratis hulpmiddel, of het op je computer is gevonden, en waar het voor bedoeld is.
 
-- **Windows:** bij een tool die niet gevonden wordt, staat een **Downloaden** knop. Pas wanneer je erop drukt, en nadat je hebt aangegeven welk bestand, hoe groot en van waar, downloadt het het officiële bestand van die tool: ffmpeg van
+- **Windows:** een hulpmiddel dat niet is gevonden, heeft een **Haal het op** knop. Pas als je deze indrukt, en pas nadat is vermeld welk bestand, hoe groot, en van waar, wordt het officiële bestand van dat hulpmiddel gedownload: ffmpeg van
   [BtbN's FFmpeg builds](https://github.com/BtbN/FFmpeg-Builds), pandoc, 7-Zip, Ghostscript, ImageMagick en Calibre
-  van hun eigen GitHub releases, LibreOffice van de downloadserver van The Document Foundation
-  (download.documentfoundation.org). Het bestand wordt eerst gecontroleerd: aan de hand van de SHA-256 die GitHub geeft, of (LibreOffice) de handtekening van The Document Foundation. Vervolgens opent de eigen installer (ffmpeg en pandoc worden in plaats daarvan uitgepakt in de gedeelde aGolden tools map, zie hieronder). De downloads komen in een .downloads map binnen de gedeelde aGolden tools map terecht, die na elke download wordt geleegd.
-- Tools die je met **Downloaden** krijgt, worden in één map bewaard, `%LOCALAPPDATA%\aGolden tools` (Linux: `~/.local/share/aGolden tools`). Andere aGolden apps gebruiken dezelfde map, dus een tool die je in één van hen hebt gedownload, wordt door de anderen gevonden: download het één keer. Er wordt eerst in deze map gekeken, dan in het bestand dat je hebt gekozen, de gebruikelijke installatiemappen en PATH.
-- **Linux:** de lijst toont het commando dat een ontbrekende tool installeert (bijvoorbeeld `sudo apt install libreoffice`).
-- Elke tool heeft ook een **Naar de website** knop.
-- Heb je een tool al ergens anders? De app vindt hem ook in de gebruikelijke installatiemappen (nieuwste versie eerst), in de mappen van winget, Chocolatey en Scoop, en op je PATH. Of druk op **Kies een bestand…** om naar je kopie te wijzen (alleen op dit apparaat onthouden; **Mijn keuze vergeten** maakt dit ongedaan). Hij kijkt nooit in de mappen van andere apps. Een bestand waarvan de tool ontbreekt, geeft dit aan op zijn kaart (bijvoorbeeld "Heeft Calibre nodig: Instellingen → Tools").
+  van hun eigen GitHub-releases, LibreOffice van de downloadserver van The Document Foundation
+  (download.documentfoundation.org). Het bestand wordt eerst gecontroleerd: tegen de SHA-256 die GitHub ervoor geeft, of
+  (LibreOffice) de handtekening van The Document Foundation. Daarna opent de eigen installatieprogramma (ffmpeg en pandoc worden in plaats daarvan uitgepakt
+  in de gedeelde aGolden-toolsmap, zie hieronder). De downloads gaan naar een .downloads-map binnen de gedeelde aGolden-toolsmap, die na elk bestand wordt geleegd.
+- Hulpmiddelen die je via **Haal het op** verkrijgt, worden in één map bewaard, `%LOCALAPPDATA%\aGolden tools` (Linux: `~/.local/share/aGolden tools`). Andere aGolden-apps gebruiken dezelfde map, dus een hulpmiddel dat je in één van hen hebt opgehaald, wordt door de anderen gevonden: haal het één keer op. Eerst wordt in deze map gezocht, daarna in het bestand dat je hebt gekozen, de gebruikelijke installatiemappen en PATH.
+- **Linux:** de lijst toont het commando dat een ontbrekend hulpmiddel installeert (bijvoorbeeld `sudo apt install libreoffice`).
+- Elk hulpmiddel heeft ook een **Zijn website** knop.
+- Heb je al een hulpmiddel ergens anders? De app vindt het ook in de gebruikelijke installatiemappen (nieuwste versie eerst), in de mappen van winget, Chocolatey en Scoop, en op je PATH. Of druk op **Kies een bestand…** om naar je kopie te wijzen (alleen op dit apparaat onthouden; **Vergeet mijn keuze** ongedaan maakt dit). Het zoekt nooit in de eigen mappen van andere apps. Een bestand waarvan het hulpmiddel ontbreekt, zegt dit op zijn kaart (bijvoorbeeld "Calibre nodig: Instellingen → Tools").
 
 ## Install
 
 Download het nieuwste bestand van [Releases](https://github.com/SirGoldenTaco/agoldenconverter-public/releases):
 
 - **Windows:** `aGoldenConverter.exe` (niets te installeren).
-- **Linux:** `aGoldenConverter.AppImage`: sta het toe als een programma uit te voeren (`chmod +x`), en start het dan.
+- **Linux:** `aGoldenConverter.AppImage`: geef het toestemming om als programma te draaien (`chmod +x`), en start het daarna.
 
-**In eerste instantie is niets ingeschakeld.** Elke schakelaar in Instellingen staat uit. De app controleert alleen op updates wanneer je dit vraagt (Instellingen → Controleer op updates), of elke keer dat het opent als je dat inschakelt. Een nieuwe versie die het vindt, wordt alleen geïnstalleerd wanneer je op Bijwerken drukt, tenzij je **Direct installeren wanneer ik op Controleer op updates druk** inschakelt (Instellingen → Updates, standaard uit).
+**Niets is aanvankelijk ingeschakeld.** Elke schakelaar in Instellingen staat standaard uit. De app controleert op updates alleen wanneer je dat vraagt (Instellingen → Controleer op updates), of elke keer bij het openen als je dat inschakelt. Een nieuwe versie die het vindt, wordt alleen geïnstalleerd wanneer je op Update drukt, tenzij je **Installeer direct wanneer ik op Controleer op updates druk** inschakelt (Instellingen → Updates, standaard uit).
 
-De .exe en de AppImage draaien vanuit elke map waarin je ze plaatst, en je kunt ze op elk moment verplaatsen: de app bewaart alles in
+Het .exe-bestand en de AppImage draaien vanuit elke map waarin je ze plaatst, en je kunt ze op elk moment verplaatsen: wat de app bewaart, staat in
 zijn eigen map (zie [Waar het dingen bewaart](#where-it-keeps-things)), nooit ernaast.
 
-## Wat het via het internet verstuurt
+## Wat het via internet verstuurt
 
-Op zichzelf: niets. Er wordt niets van het internet geladen wanneer het opent (de spellingcontrole staat uit). Je bestanden worden
-op je computer omgezet en verlaten deze nooit.
+Op zichzelf: niets. **Internet** (Instellingen → AI/Internet) staat standaard uit: totdat je het aanzet, gaan **Haal het op**, WebDAV-backups en de online AI-opties niet online. Er wordt niets van internet geladen bij het openen (de spellingscontrole staat uit). Je bestanden worden
+op je computer geconverteerd en verlaten deze nooit.
 
-- **Downloaden** (Windows, alleen wanneer je erop drukt en 'ja' zegt): vraagt de releasepagina van dat hulpmiddel (api.github.com, of
-  download.documentfoundation.org voor LibreOffice) om de nieuwste versie, en downloadt dat ene bestand.
-- **✨ Vertel wat je wilt** (optioneel, uit: Instellingen → Claude, met je eigen Claude API-sleutel): je woorden, en de naam, grootte, soort en mogelijke bestemming van elk bestand, worden met jouw sleutel naar de API van Anthropic gestuurd. Nooit de bestanden zelf. Je betaalt
-  Anthropic hiervoor.
-- **AI blijft uit het zicht totdat je het wilt.** Instellingen → **Toon AI-functies** staat standaard uit: totdat je het inschakelt, wordt er nergens in de app iets over AI weergegeven, staat elke AI-instelling uit en wordt er nooit iets naar een AI gestuurd.
+- **Haal het op** (Windows, Internet aan, alleen wanneer je het indrukt en ja zegt): vraagt de releasepagina van dat hulpmiddel (api.github.com, of
+  download.documentfoundation.org voor LibreOffice) om de nieuwste versie en downloadt daarna dat ene bestand.
+- **✨ Zeg wat je wilt** (optioneel, AI staat standaard op Uit): je woorden, en de naam, grootte, type en mogelijke conversie van elk bestand, gaan naar de AI die je hebt gekozen: `api.anthropic.com` (Claude, je sleutel), `openrouter.ai` (OpenRouter, je sleutel), het
+  adres dat je hebt ingevoerd (Andere service, je sleutel) of `127.0.0.1:11434` (Ollama op deze computer: niets verlaat deze). Nooit
+  de bestanden zelf.
+- **Back-up naar WebDAV / Nextcloud** (optioneel, uit): elke kopie gaat naar het adres dat je hebt ingevoerd, met je gebruikersnaam en
+  wachtwoord, alleen terwijl Internet aan staat.
 - **Controleer op updates:** vraagt de Releases-pagina van deze repository om de nieuwste versie.
 - **De website:** opent de website van het hulpmiddel in je browser, alleen wanneer je erop klikt.
-- **De aGoldenHub-kaart en -balk** (Instellingen → aGoldenHub): de kaart toont een van de andere publieke aGolden-apps, met een link naar
-  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Toon de aGoldenHub-balk onderin de app** (staat standaard uit) voegt een balk toe die erdoorheen gaat. Beide zijn
-  gewone links: er wordt niets geladen of verstuurd totdat je op een ervan klikt.
+- **De aGoldenHub-kaart en -balk** (Instellingen → aGoldenHub): de kaart toont een van de andere openbare aGolden-apps, met een link naar
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Toon de aGoldenHub-balk onderaan de app** (standaard uit) voegt een balk toe die door deze apps gaat. Beide zijn
+  gewone links: er wordt niets geladen of verzonden totdat je erop klikt.
 
-## Waar het dingen bewaart
+## Waar het zijn gegevens bewaart
 
 - **Windows:** alles wat de app bewaart, staat in één map van je eigen Windows-account, `C:\Users\<you>\aGolden\aGoldenConverter`:
-  `Settings` (de instellingen, de instellingen van LibreOffice voor de app, waar de gekozen tools staan, je Claude API-sleutel als je die toevoegt), `Files` (je geconverteerde bestanden, tenzij je een andere map kiest) en, als de app een hulpprogramma nodig heeft, `bin` (voor elke start gecontroleerd aan de hand van de
-  SHA-256; er wordt niets uitgevoerd vanuit een tijdelijke map). Alleen je account kan het openen, dus elk account
-  op een gedeelde pc heeft zijn eigen map.
+  `Settings` (de instellingen ervan, de instellingen van LibreOffice voor de app, de locatie van de door jou gekozen tools, je AI-sleutels als je er toevoegt, versleuteld, en `logs` met de eigen fouten), `Files` (je geconverteerde bestanden, tenzij je een andere map kiest) en, als de app een hulpprogramma nodig heeft, `bin` (gecontroleerd op basis van de
+  SHA-256 vóór elke start; er wordt niets uitgevoerd vanuit een tijdelijke map). Alleen je account kan deze openen, dus elk account
+  op een gedeelde PC heeft de zijne.
 - **Linux:** hetzelfde, in `~/aGolden/aGoldenConverter`.
-- **Het .exe (of AppImage) kan in elke map staan** en je kunt het op elk moment verplaatsen: er hangt niets af van waar het staat. Het verplaatst zichzelf nooit.
-- **Van een eerdere versie:** de instellingen worden één keer hierheen verplaatst vanuit `%APPDATA%\aGoldenConverter` (Linux `~/.config/aGoldenConverter`);
-  de oude map wordt pas verwijderd nadat de kopie is gecontroleerd. Een map met bestanden die een eerdere versie gebruikte en die nog bestanden bevat, blijft gebruikt worden (er wordt niets automatisch verplaatst).
-- **Sleutels (je Claude API-sleutel) worden versleuteld bewaard:** op Windows met de eigen beveiliging van Windows voor je account (DPAPI), op Linux in de
-  systeem keyring (zonder keyring: alleen terwijl de app draait, dus je voert het de volgende keer opnieuw in).
-  Een sleutel die in een eerdere versie in platte tekst werd bewaard, wordt de eerste keer dat hij wordt gelezen versleuteld.
+- **De .exe (of AppImage) kan in elke map staan** en je kunt deze op elk moment verplaatsen: niets hangt af van de locatie. Hij verplaatst
+  zichzelf nooit.
+- **Kom je van een eerdere versie:** de instellingen worden één keer hierheen verplaatst vanuit `%APPDATA%\aGoldenConverter` (Linux `~/.config/aGoldenConverter`);
+  de oude map wordt alleen verwijderd nadat de kopie is gecontroleerd. Een bestandenmap die een eerdere versie gebruikte en nog steeds
+  bestanden bevat, blijft in gebruik (niets verplaatst zichzelf).
+- **Sleutels en wachtwoorden (je AI-sleutels, en de WebDAV- en Backup-wachtwoorden) worden versleuteld bewaard:** op Windows met de eigen bescherming van Windows voor je account (DPAPI), op Linux in de
+  systeemkeyring (zonder keyring: alleen terwijl de app draait, dus je voert het de volgende keer opnieuw in).
+  Een sleutel die een eerdere versie in platte tekst bewaarde, wordt versleuteld de eerste keer dat deze wordt gelezen.
 
-**Settings → Wijzigen…** kiest een andere map; **Standaard gebruiken** keert terug. Wanneer je het wijzigt, vraagt de app of de reeds opgeslagen bestanden verplaatst moeten worden: er wordt niets verplaatst vanuit een map die je hebt gekozen (alleen vanuit de eigen Files-map); alles anders in die map blijft staan, en als er niets van de app zelf in staat, wordt er niets gevraagd. Settings → **Map van deze app** → **Openen** toont waar de app zelf staat.
+**Instellingen → Wijzig…** kiest een andere map; **Gebruik de standaard** gaat terug. Als je dit wijzigt, vraagt de app of wat al is opgeslagen moet worden verplaatst: er wordt niets verplaatst vanuit een door jou gekozen map (alleen vanuit de eigen Files-map); alles anders in die map blijft staan, en als er niets van de app zelf is, wordt er niets gevraagd. Instellingen → **Map van deze app** → **Openen** toont waar de app zelf staat.
 
-## Wat er op je computer geschreven staat
+## Wat het op je computer schrijft
 
-Terwijl de app draait, zoekt hij ongeveer twee keer per seconde naar twee kleine notitiebestanden in zijn eigen `Settings` map: `quit.txt`, achtergelaten door [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) voordat hij de app bijwerkt, deinstalleert of sluit, of door een tweede kopie van deze app wanneer je **Geforceerd sluiten** kiest (de geopende kopie sluit dan op de normale manier), en `raise.txt`, achtergelaten door aGoldenHub wanneer je daar op de app klikt terwijl deze al open is (hij komt naar voren). De app verwijdert de notitie en leest er niets uit; hij verwijdert ook een achtergebleven bestand bij het opstarten. Er gaat niets online.
+Terwijl de app draait, kijkt het ongeveer twee keer per seconde naar twee kleine notitiebestanden in de eigen `Settings`-map: `quit.txt`, achtergelaten door [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) voordat het de app bijwerkt, deinstalleert of sluit, of door een tweede kopie van deze app wanneer je **Force close** kiest (de open kopie sluit dan op de normale manier), en `raise.txt`, achtergelaten door aGoldenHub wanneer je de app daar klikt terwijl deze al open is (die komt dan naar voren). De app verwijdert het notitiebestand en leest er niets uit; het verwijdert ook een overgebleven bestand bij het opstarten. Er gaat niets online.
 
-De geconverteerde bestanden in C:\Users\<you>\aGolden\aGoldenConverter\Files (Linux: ~/aGolden/aGoldenConverter/Files; of je gekozen map); tijdens het converteren een tijdelijke map van zichzelf, verwijderd wanneer het bestand klaar is; LibreOffice's instellingen voor de app, en de tools die je koos met Kies een bestand…, in zijn `Settings` map; pandoc, als je
-het hebt, in de map van de app; tool downloads in een .downloads map binnen de gedeelde aGolden tools map (geleegd na elke download).
+De geconverteerde bestanden in C:\Users\<you>\aGolden\aGoldenConverter\Files (Linux: ~/aGolden/aGoldenConverter/Files; of de map van jouw keuze); tijdens het converteren een tijdelijke map van zichzelf, verwijderd wanneer het bestand klaar is; de instellingen van LibreOffice voor de app, en de tools die je hebt gekozen met Choose a file…, in de `Settings`-map; pandoc, als je die haalt, in de map van de app; tooldownloads in een .downloads-map binnen de gedeelde aGolden-toolsmap (geleegd na elk bestand).
 
 ## ffmpeg
 
-De app gebruikt **ffmpeg** voor video's, geluid en veel afbeeldingen, maar wordt er niet mee geleverd: je haalt het zelf, van de makers ervan, onder de eigen
+De app gebruikt **ffmpeg** voor video's, geluid en veel afbeeldingen, maar wordt niet meegeleverd: je krijgt het zelf, van de makers, onder hun eigen
 licentie (de GNU GPL).
 
-- **Windows:** **Instellingen → Hulpmiddelen → Haal het op**. Pas wanneer je erop drukt, en nadat je het bestand, de grootte en de bron hebt aangegeven, downloadt het de nieuwste stabiele ffmpeg build van [BtbN's FFmpeg builds](https://github.com/BtbN/FFmpeg-Builds)
-  (GitHub; die pagina laat zien hoe elke build is gemaakt en uit welke bronnen), controleert het aan de hand van de SHA-256 die GitHub voor dat bestand geeft, en pakt `ffmpeg.exe` en `ffprobe.exe` (met de licentie van de build) uit in de eigen
-  map van de app. Er wordt niets geïnstalleerd in Windows. Het uitpakken gebruikt Windows' eigen `tar.exe` (in `System32`); als dat mislukt, wordt Windows
-  PowerShell's `Expand-Archive` geprobeerd. Beide zijn onderdeel van Windows, worden verborgen uitgevoerd en er wordt niets anders via het
-  internet verzonden. Als geen van beide werkt, geeft het bericht aan wat elk antwoordde en waar het gedownloade bestand is opgeslagen, zodat
-  je het zelf kunt uitpakken en **Kies een bestand…** (dat bericht is voorlopig alleen in het Engels) kunt gebruiken.
-- ffmpeg van **Haal het op** wordt opgeslagen in één map, `%LOCALAPPDATA%\aGolden tools` (Linux: `~/.local/share/aGolden tools`). Andere aGolden apps gebruiken dezelfde map, dus ffmpeg die je in één van hen hebt opgehaald, wordt door de anderen gevonden: haal het één keer op. Er wordt eerst daar gekeken, dan naar het bestand dat je hebt gekozen, de gebruikelijke installatiemappen en PATH.
-- **Heb je ffmpeg al?** De app vindt het ook in de gebruikelijke installatiemappen, in de mappen van winget, Chocolatey en
-  Scoop, en op je PATH. Of druk op **Kies een bestand…** (Instellingen → Hulpmiddelen) om naar je kopie te wijzen (alleen op dit
-  apparaat onthouden; **Vergeet mijn keuze** heft het op). Het kijkt nooit in de eigen mappen van andere apps.
+- **Windows:** **Instellingen → Tools → Ophalen**. Alleen wanneer je dit drukt, en nadat is aangegeven welk bestand, hoe groot, en van
+  waar, wordt de nieuwste stabiele ffmpeg-build gedownload van [BtbN's FFmpeg builds](https://github.com/BtbN/FFmpeg-Builds)
+  (GitHub; die pagina toont hoe elke build wordt gemaakt en van welke bronnen), deze wordt gecontroleerd tegen de SHA-256 die GitHub
+  voor dat bestand geeft, en `ffmpeg.exe` en `ffprobe.exe` (met de licentie van de build) worden uitgepakt in de eigen
+  map van de app. Er wordt niets in Windows geïnstalleerd. Het uitpakken gebruikt de eigen `tar.exe` van Windows (in `System32`); als dat mislukt, wordt
+  `Expand-Archive` van Windows PowerShell geprobeerd. Beide maken deel uit van Windows, worden verborgen uitgevoerd en er wordt niets meer over het
+  internet verzonden. Als geen van beide werkt, geeft het bericht aan wat elk ervan antwoordde en waar het gedownloade bestand wordt bewaard, zodat je
+  het zelf kunt uitpakken en **Kies een bestand…** kunt gebruiken (dat bericht is voorlopig alleen in het Engels).
+- ffmpeg van **Ophalen** wordt in één map bewaard, `%LOCALAPPDATA%\aGolden tools` (Linux: `~/.local/share/aGolden tools`). Andere aGolden-apps gebruiken dezelfde map, dus ffmpeg dat je in één ervan hebt opgehaald, wordt door de anderen gevonden: haal het één keer op. Eerst wordt daar naar gekeken, dan naar het bestand dat je hebt gekozen, de gebruikelijke installatiemappen en PATH.
+- **Heb je al ffmpeg?** De app vindt het ook in de gebruikelijke installatiemappen, in de mappen van winget, Chocolatey en
+  Scoop, en op je PATH. Of druk op **Kies een bestand…** (Instellingen → Tools) om naar je kopie te wijzen (alleen op dit
+  apparaat onthouden; **Vergeet mijn keuze** ongedaan maakt dit). Het kijkt nooit in de eigen mappen van andere apps.
 - **Linux:** installeer het met de pakketbeheerder van je systeem (bijvoorbeeld `sudo apt install ffmpeg`).
 
-Totdat ffmpeg aanwezig is, laat de app dat weten.
+Tot ffmpeg er is, geeft de app dat aan.
 
 De andere tools (LibreOffice, pandoc, Calibre, Ghostscript, ImageMagick, 7-Zip) maken geen deel uit van de app: je installeert
-ze zelf, van de makers ervan, onder hun eigen licenties.
+ze zelf, van hun eigen makers, onder hun eigen licenties.
 
-## Pop-ups en opdrachtvensters
+## Pop-ups en commando-vensters
 
-Elke vraag en bericht is een eigen pop-up van de app, met een eigen uitstraling. Een opdrachtvenster verschijnt slechts in twee gevallen, en een pop-up in de app kondigt dit eerst aan, met wat het doet: tijdens een update (**Update naar v…**, **Geforceerde update**, of **Direct installeren wanneer ik op Controleer op updates druk**): de eigen opdrachtprompt van Windows wacht tot de app sluit, plaatst de nieuwe versie in plaats van de oude .exe, opent de app opnieuw en sluit zichzelf), en voor **App resetten** / **Verwijderen** in de Gevaarzone (het voltooit de taak zodra de app is gesloten).
+Elke vraag en bericht is een eigen pop-up van de app, in een eigen stijl. Een commando-venster verschijnt alleen in twee gevallen, en een pop-up in de app geeft dit eerst aan, met wat het doet: terwijl een update wordt geïnstalleerd (**Update naar v…**, **Forceer update**, of **Installeer direct wanneer ik op Controleer op updates druk**: het eigen commando-venster van Windows wacht tot de app is gesloten, plaatst de nieuwe versie ter vervanging van de oude .exe, opent de app opnieuw en sluit zichzelf), en voor **App resetten** / **Verwijderen** in het Gevaarzone (het voltooit het werk zodra de app is gesloten).
 
-**Geforceerd sluiten** (aangeboden wanneer je een tweede exemplaar opent terwijl er al één openstaat): als het openstaande exemplaar als administrator draait en Windows weigert het te sluiten, geeft een pop-up dit aan en vraagt het eerst. Pas na **Ja** start de app één keer Windows PowerShell zonder venster, om Windows om beheerdersrechten te vragen (Windows toont zijn eigen vraag) en dat exemplaar te sluiten; er wordt niets anders uitgevoerd. **Nee** laat alles zoals het is.
+**Forceer sluiten** (aangeboden wanneer je een tweede kopie opent terwijl er al één open is): als de open kopie als beheerder draait en Windows het sluiten weigert, zegt een pop-up dit en vraagt het eerst. Pas na **Ja** start de app Windows PowerShell één keer, zonder venster, om Windows om beheerdersrechten te vragen (Windows toont zijn eigen vraag) en die kopie te sluiten; er wordt niets anders uitgevoerd. **Nee** laat alles zoals het is.
 
-De vraag **Sluiten…?** (weergegeven wanneer **Vraag voor het sluiten** is ingeschakeld) heeft een vakje **Niet nogmaals vragen**: het aanvinken en drukken op **Sluiten** schakelt **Vraag voor het sluiten** uit, en Instellingen schakelt het weer in. Geen andere pop-up heeft zo'n vakje; de Gevaarzone en alles wat bestanden verplaatst of verwijdert, vragen elke keer.
+De vraag **Afsluiten …?** (getoond wanneer **Vragen vóór afsluiten** aan staat) heeft een **Niet opnieuw vragen**-vakje: dit aanvinken en op **Afsluiten** drukken zet **Vragen vóór afsluiten** uit, en Instellingen zet het weer aan. Geen andere pop-up heeft zo'n vakje; de Gevaarzone en alles wat bestanden verplaatst of verwijdert, vraagt elke keer.
 
-## Controleren
+## Zelf controleren
 
-- **De code:** alles wat de app uitvoert staat in deze repo (`desktop/` en `web/`).
-- **Gebouwd door GitHub:** elke release wordt gemaakt door GitHub Actions van deze code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), op de eigen machines van GitHub (Windows en Linux); er wordt niets handmatig geüpload. Elke release noemt de commit en linkt naar de exacte build.
-- **Ondertekende verklaringen:** GitHub ondertekent een overzicht van welke build elk bestand heeft gemaakt. Met de [GitHub CLI](https://cli.github.com):
+- **De code:** alles wat de app uitvoert, staat in deze repo (`desktop/` en `web/`).
+- **Gebouwd door GitHub:** elke release wordt gemaakt door GitHub Actions uit deze code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), op GitHub's eigen machines (Windows en Linux); er wordt niets handmatig geüpload. Elke release noemt de commit en linkt naar de exacte build.
+- **Ondertekende attestaties:** GitHub ondertekent een record van welke build elk bestand heeft gemaakt. Met de [GitHub CLI](https://cli.github.com):
 
   ```
   gh attestation verify aGoldenConverter.exe -R SirGoldenTaco/agoldenconverter-public
   gh attestation verify aGoldenConverter.AppImage -R SirGoldenTaco/agoldenconverter-public
   ```
 
-- **SHA-256 en VirusTotal:** bij elke release worden de SHA-256-hashes van alle bestanden vermeld en een link naar de VirusTotal-scan (ongeveer 70 antivirusprogramma's).
-- **Geen logserver:** de app heeft geen adres waarnaar logs of rapporten worden gestuurd.
-- **Zelf bouwen:** fork de repo en voer de *Build apps* workflow uit, of op je PC (Node.js 22):
+- **SHA-256 and VirusTotal:** elke release bevat de SHA-256 van elk bestand en een link naar de VirusTotal-scan (ongeveer 70 antivirus-engines).
+- **Geen logserver:** de app heeft geen adres waarnaar logs of rapporten worden verzonden.
+- **Zelf bouwen:** fork de repo en voer de *Build apps*-workflow uit, of op je PC (Node.js 22):
 
   ```
   cd desktop
@@ -167,29 +188,32 @@ De vraag **Sluiten…?** (weergegeven wanneer **Vraag voor het sluiten** is inge
   npm run dist:linux    (Linux)
   ```
 
-## Removing it
+## Verwijderen
 
-> ⚠️ **Reset de app** en **Verwijderen** kunnen niet ongedaan worden: ze verwijderen de instellingen, je Claude API-sleutel en de tools die je ermee hebt gekoppeld met Kies een bestand… **Bestanden die je hebt opgeslagen blijven behouden** tenzij je de onderstaande optie aanvinkt.
+> ⚠️ **App resetten** en **Verwijderen** kunnen niet ongedaan worden gemaakt: ze verwijderen de instellingen, je AI-sleutels, het foutlogboek en de tools waarnaar je hebt verwezen met Een bestand kiezen… **Bestanden die je hebt opgeslagen blijven behouden**, tenzij je het vakje hieronder aanvinkt, en ook de kopieën van Backup (`Backups`, en de locaties die je hebt gekozen): verwijder ze zelf als je ze kwijt wilt.
 
-**Vanuit de app:** Instellingen → **Gevaarlijke zone** (donkerrood, ingeklapt totdat je het opent). Druk 3 keer op een knop, dan vraagt de app het nog een keer en laat precies zien wat er gaat en wat er blijft; er gebeurt niets tenzij je Ja zegt.
+**Via de app:** Instellingen → **Gevarenzone** (donkerrood, ingeklapt totdat je het opent). Druk 3 keer op een knop, waarna de app
+nog een keer vraagt en precies toont wat er gaat en wat er blijft; er gebeurt niets tenzij je Ja zegt.
 
-- **Reset de app** leegt de `Settings` map en opent deze opnieuw.
-- **Verwijderen** verwijdert de `Settings` en `bin` mappen, de snelkoppelingen en bij het opstarten van Windows (Linux: bij inloggen), en vertelt je
-  waar de .exe zich bevindt (deze wordt ook verwijderd als hij zich in de map van de app bevindt; anders moet je hem zelf verwijderen).
-  **Geconverteerde bestanden blijven behouden**, tenzij je **Ook mijn opgeslagen bestanden verwijderen (N bestanden, X MB)** aanvinkt (standaard niet aangevinkt). Een map die je zelf hebt gekozen blijft altijd behouden. De map van de app wordt alleen verwijderd als er niets meer in zit.
+- **App resetten** leegt de `Settings`-map en opent deze opnieuw.
+- **Verwijderen** verwijdert de `Settings`- en `bin`-map, de snelkoppelingen en het opstarten met Windows (Linux: bij het aanmelden), en geeft daarna aan
+  waar het .exe-bestand zich bevindt (dit wordt alleen ook verwijderd als het zich in de map van de app bevindt; anders verwijder je het zelf).
+  **Geconverteerde bestanden blijven behouden**, tenzij je **Verwijder ook mijn opgeslagen bestanden (N bestanden, X MB)** aanvinkt (standaard niet aangevinkt). Een map die
+  je zelf hebt gekozen, blijft altijd behouden. De map van de app wordt alleen verwijderd als er niets meer in zit.
 
 **Handmatig:**
 
-**Windows:** Sluit het (ook vanuit het systeemvak) en verwijder `aGoldenConverter.exe` waar je het ook hebt geplaatst, en vervolgens `C:\Users\<you>\aGolden\aGoldenConverter`
-(de `Files` map bevat wat je hebt opgeslagen: bewaar deze als je hem wilt behouden). Als je *Starten met Windows* hebt ingeschakeld, schakel het dan eerst uit. Tools die je met *Downloaden* hebt gekregen, staan in `%LOCALAPPDATA%\aGolden tools` (andere aGolden apps gebruiken ze ook: verwijder het alleen als niets het nodig heeft).
+**Windows:** Sluit de app (ook vanuit het systeemvak) en verwijder `aGoldenConverter.exe` waar je deze ook hebt geplaatst, daarna `C:\Users\<you>\aGolden\aGoldenConverter`
+(de `Files`-map bevat wat je hebt opgeslagen: behoud deze als je het wilt). Als je *Start met Windows* hebt ingeschakeld, schakel dit eerst uit. Tools die je hebt verkregen met *Haal het op* staan in `%LOCALAPPDATA%\aGolden tools` (andere aGolden-apps gebruiken deze ook: verwijder deze map alleen als geen van hen ze nodig heeft).
 
-**Linux:** Sluit het (ook vanuit het systeemvak) en verwijder `aGoldenConverter.AppImage`, en vervolgens `~/aGolden/aGoldenConverter`. Als je *Starten bij inloggen* hebt ingeschakeld,
-schakel het dan eerst uit (of verwijder het bestand in `~/.config/autostart`). Een sleutel die in je systeem keyring is opgeslagen, blijft daar staan totdat je hem verwijdert met de keyring-app van je desktopomgeving. Tools staan in `~/.local/share/aGolden tools`.
+**Linux:** Sluit de app (ook vanuit het systeemvak) en verwijder `aGoldenConverter.AppImage`, daarna `~/aGolden/aGoldenConverter`. Als je *Start wanneer ik me aanmeld* hebt ingeschakeld,
+schakel dit eerst uit (of verwijder het bestand in `~/.config/autostart`). Een sleutel die in je systeemkeyring is opgeslagen, blijft daar totdat je deze verwijdert
+met de keyring-app van je desktop. Tools staan in `~/.local/share/aGolden tools`.
 
 ## Wat er veranderd is
 
-Bekijk [CHANGELOG.md](CHANGELOG.md).
+Zie [CHANGELOG.md](CHANGELOG.md).
 
-## Licence
+## Licentie
 
-MIT, bekijk [LICENSE](LICENSE). De gratis tools die het gebruikt hebben hun eigen licenties (zie hierboven). Een hobbyproject, aangeboden zoals het is, zonder garantie.
+MIT, zie [LICENSE](LICENSE). De gratis tools die het gebruikt hebben hun eigen licenties (zie hierboven). Een hobbyproject, verstrekt zoals het is, zonder garantie.

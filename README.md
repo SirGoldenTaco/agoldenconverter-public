@@ -5,6 +5,12 @@ Turns a file of one type into another, on your own computer. For Windows and Lin
 Pick (or drop) one or many files, choose what each should become, and press **Convert**. The results go into
 the app's Files folder, C:\Users\<you>\aGolden\aGoldenConverter\Files (or the folder you choose in Settings). Nothing is uploaded anywhere.
 
+The Convert screen is one list beside the options. Each file is a line: its name, its size, what it becomes, how it
+will be done (for example "quality 85, up to 1920 px") and its state, with its buttons (Convert, Cancel, Open, Show in
+folder, Again) on that line; the free room under the list is the drop zone. **Presets for all** set the options in one
+press (Best match, Discord under 10 MB, E-mail under 25 MB, Small for the web, Keep the quality); the options stay
+open on the right under **Fine-tune**, and nothing starts until you press Convert.
+
 | Kind | From | To | Needs |
 |---|---|---|---|
 | Video | MP4, MKV, WebM, MOV, AVI, WMV, FLV, TS, 3GP… | MP4, MKV, WebM, MOV, AVI, GIF, or just the sound | ffmpeg |
@@ -19,6 +25,13 @@ the app's Files folder, C:\Users\<you>\aGolden\aGoldenConverter\Files (or the fo
 
 The app only offers conversions that make sense for each file. One whose tool isn't on your computer shows
 "(not installed)".
+
+- **Internet starts off.** Settings → AI/Internet → **Internet** is off the first time you open the app: **Get it** (Settings → Tools) doesn't download anything until you turn it on. Turning it off again first lists everything it stops. Not stopped by it: *Check for updates* (its own switches under Updates).
+- **AI starts at Off.** Settings → AI/Internet → **Who answers ✨** starts at **Off**: the ✨ box is out of sight and nothing is ever sent to an AI. The choices: **Claude** (your own Claude API key), **OpenRouter** (your own OpenRouter key; free or paid models), **Other service** (any OpenAI-compatible address and key you type) and **On this PC (Ollama)** (a model on this computer: nothing leaves it). With Internet off, only Ollama can answer.
+- **Backup (optional, off):** the save icon next to Settings. A copy of the app's settings (your keys only in a copy locked with a password) goes to the places you pick: **a folder** (OneDrive, Google Drive or Dropbox folders work too), **a USB key** (copied when it's plugged in) or **WebDAV / Nextcloud** (an address you type; only while Internet is on). **Each change**, **Once a day** or **Only when I press**; the last 10 copies are kept in each place, and every copy is also kept in `C:\Users\<you>\aGolden\aGoldenConverter\Backups`. **Lock with a password**: the copy is encrypted (AES-256-GCM, with a key made from your password by scrypt); the password can't be recovered. **Compare** shows what a copy would change and **Bring back** restores it (a copy of how things are now is made first). Each copy names the device with a made-up label (like *PC 4F2A*), never your PC's name.
+- **Settings → Logs:** the app keeps a short list of its own errors on this computer only (`Settings\logs\errors.txt`, at most 512 KB, one older file kept; Reset empties it). Nothing is sent. **Export my logs** saves a copy with personal details taken out first (your user name, this computer's name, your home folder, e-mail and internet addresses, keys) and shows it before you save it.
+- **Settings on a wide window:** every group is a card, in 2 or 3 columns, with one search on top (it also finds near matches), and Updates and the Danger zone across the bottom. **Where the app is** shows the .exe (AppImage) with **Show** and **Move…**.
+- **Touch screens:** swipe left or right to change tabs. A picture preview opens bigger when you press it.
 
 ## Languages
 
@@ -81,15 +94,17 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 
 ## What it sends over the internet
 
-By itself: nothing. Nothing is loaded from the internet when it opens (the spell checker is off). Your files are
+By itself: nothing. **Internet** (Settings → AI/Internet) starts off: until you turn it on, **Get it**, WebDAV backups and the online AI choices don't go online. Nothing is loaded from the internet when it opens (the spell checker is off). Your files are
 converted on your computer and never leave it.
 
-- **Get it** (Windows, only when you press it and say yes): asks that tool's release page (api.github.com, or
+- **Get it** (Windows, Internet on, only when you press it and say yes): asks that tool's release page (api.github.com, or
   download.documentfoundation.org for LibreOffice) for the newest version, then downloads that one file.
-- **✨ Say what you want** (optional, off: Settings → Claude, with your own Claude API key): your words, and each file's
-  name, size, kind and what it can become, go to Anthropic's API with your key. Never the files themselves. You pay
-  Anthropic for it.
-- **AI stays out of sight until you want it.** Settings → **Show AI features** starts off: until you turn it on, nothing about AI shows anywhere in the app, every AI setting is off, and nothing is ever sent to an AI.
+- **✨ Say what you want** (optional, AI starts at Off): your words, and each file's name, size, kind and what it can
+  become, go to the AI you picked: `api.anthropic.com` (Claude, your key), `openrouter.ai` (OpenRouter, your key), the
+  address you typed (Other service, your key) or `127.0.0.1:11434` (Ollama on this computer: nothing leaves it). Never
+  the files themselves.
+- **Backup to WebDAV / Nextcloud** (optional, off): each copy goes to the address you typed, with your user name and
+  password, only while Internet is on.
 - **Check for updates:** asks this repository's Releases page for the newest version.
 - **Its website:** opens the tool's website in your browser, only when you click it.
 - **The aGoldenHub card and bar** (Settings → aGoldenHub): the card shows one of the other public aGolden apps, with a link to
@@ -99,7 +114,7 @@ converted on your computer and never leave it.
 ## Where it keeps things
 
 - **Windows:** everything the app keeps is in one folder of your own Windows account, `C:\Users\<you>\aGolden\aGoldenConverter`:
-  `Settings` (its settings, LibreOffice's settings for the app, where the tools you chose are, your Claude API key if you add one), `Files` (your converted files, unless you pick another folder) and, if the app needs a helper program, `bin` (checked against its
+  `Settings` (its settings, LibreOffice's settings for the app, where the tools you chose are, your AI keys if you add any, encrypted, and `logs` with its own errors), `Files` (your converted files, unless you pick another folder) and, if the app needs a helper program, `bin` (checked against its
   SHA-256 before every start; nothing is run from a temporary folder). Only your account can open it, so each account
   on a shared PC has its own.
 - **Linux:** the same, in `~/aGolden/aGoldenConverter`.
@@ -108,7 +123,7 @@ converted on your computer and never leave it.
 - **Coming from an earlier version:** its settings are moved here once from `%APPDATA%\aGoldenConverter` (Linux `~/.config/aGoldenConverter`);
   the old folder is removed only after the copy is checked. A files folder an earlier version used that still holds
   files keeps being used (nothing moves by itself).
-- **Keys (your Claude API key) are kept encrypted:** on Windows with Windows' own protection for your account (DPAPI), on Linux in the
+- **Keys and passwords (your AI keys, and the WebDAV and Backup passwords) are kept encrypted:** on Windows with Windows' own protection for your account (DPAPI), on Linux in the
   system keyring (without a keyring: only while the app runs, so you enter it again next time).
   One an earlier version kept in plain text is encrypted the first time it's read.
 
@@ -180,7 +195,7 @@ The **Quit …?** question (shown when **Ask before quitting** is on) has a **Do
 
 ## Removing it
 
-> ⚠️ **Reset the app** and **Uninstall** can't be undone: they delete its settings, your Claude API key and the tools you pointed it to with Choose a file… **Files you saved stay** unless you tick the box below.
+> ⚠️ **Reset the app** and **Uninstall** can't be undone: they delete its settings, your AI keys, its error log and the tools you pointed it to with Choose a file… **Files you saved stay** unless you tick the box below, and so do Backup's copies (`Backups`, and the places you picked): delete them yourself if you want them gone.
 
 **From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app
 asks once more and shows exactly what goes and what stays; nothing happens unless you say Yes.
