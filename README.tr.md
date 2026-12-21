@@ -1,4 +1,4 @@
-<!-- source-sha256: 917d02709084124545f97f16140956c352e169a9227e63de651803649410a14c -->
+<!-- source-sha256: b9610843df75ca492d8bbd93f1abecadb49a5c0814ad20b4c2326a57534f65b7 -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
 
 # aGoldenConverter
@@ -42,7 +42,7 @@ Uygulama, cihazınızın diline sahipse o dilde, yoksa İngilizce olarak açıl�
 
 ## Özel teşekkürler
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): insan beyni, test ve fikirler
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): insan beyni, test ve fikirler
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): insan beyni, test ve fikirler
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): insan beyni, test ve fikirler
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): insan beyni, test ve fikirler

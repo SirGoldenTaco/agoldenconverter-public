@@ -1,4 +1,4 @@
-<!-- source-sha256: 917d02709084124545f97f16140956c352e169a9227e63de651803649410a14c -->
+<!-- source-sha256: b9610843df75ca492d8bbd93f1abecadb49a5c0814ad20b4c2326a57534f65b7 -->
 > 本頁面為機器翻譯，可能有錯誤。以英文頁面為準：[README.md](README.md)
 
 # aGoldenConverter
@@ -40,7 +40,7 @@ Convert 畫面是一側為清單、另一側為選項的佈局。每個檔案佔
 
 ## 特別感謝
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): 人類大腦、測試與想法
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): 人類大腦、測試與想法
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): 人類大腦、測試與想法
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): 人類大腦、測試與想法
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): 人類大腦、測試與想法

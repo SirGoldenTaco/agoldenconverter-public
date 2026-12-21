@@ -1,4 +1,4 @@
-<!-- source-sha256: 917d02709084124545f97f16140956c352e169a9227e63de651803649410a14c -->
+<!-- source-sha256: b9610843df75ca492d8bbd93f1abecadb49a5c0814ad20b4c2326a57534f65b7 -->
 > 이 페이지는 기계 번역되었으며 오류가 있을 수 있습니다. 영어 페이지가 기준입니다: [README.md](README.md)
 
 # aGoldenConverter
@@ -42,7 +42,7 @@ Convert 화면은 옵션 옆에 하나의 목록으로 구성됩니다. 각 파�
 
 ## 특별 감사
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): 인간 두뇌, 테스트 및 아이디어
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): 인간 두뇌, 테스트 및 아이디어
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): 인간 두뇌, 테스트 및 아이디어
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): 인간 두뇌, 테스트 및 아이디어
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): 인간 두뇌, 테스트 및 아이디어

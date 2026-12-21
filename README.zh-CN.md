@@ -1,4 +1,4 @@
-<!-- source-sha256: 917d02709084124545f97f16140956c352e169a9227e63de651803649410a14c -->
+<!-- source-sha256: b9610843df75ca492d8bbd93f1abecadb49a5c0814ad20b4c2326a57534f65b7 -->
 > 本页面为机器翻译，可能存在错误。以英文页面为准：[README.md](README.md)
 
 # aGoldenConverter
@@ -45,7 +45,7 @@ folder、Again）；列表下方的空白区域即为拖放区。**Presets for a
 
 ## 特别感谢
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): 人类大脑，测试与创意
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): 人类大脑，测试与创意
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): 人类大脑，测试与创意
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): 人类大脑，测试与创意
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): 人类大脑，测试与创意

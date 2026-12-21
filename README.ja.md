@@ -1,4 +1,4 @@
-<!-- source-sha256: 917d02709084124545f97f16140956c352e169a9227e63de651803649410a14c -->
+<!-- source-sha256: b9610843df75ca492d8bbd93f1abecadb49a5c0814ad20b4c2326a57534f65b7 -->
 > このページは機械翻訳されており、誤りが含まれている可能性があります。英語のページが基準です: [README.md](README.md)
 
 # aGoldenConverter
@@ -41,7 +41,7 @@ Convert スクリーンは、オプションの横に 1 つのリストが表示
 
 ## スペシャルサンクス
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): 人間の脳、テストとアイデア
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): 人間の脳、テストとアイデア
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): 人間の脳、テストとアイデア
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): 人間の脳、テストとアイデア
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): 人間の脳、テストとアイデア
